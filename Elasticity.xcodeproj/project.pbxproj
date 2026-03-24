@@ -20,6 +20,7 @@
 		D18829B7B8EE6D6DDF5253AD /* NeuronNetworkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48F254121D9D5975452E0C77 /* NeuronNetworkView.swift */; };
 		E75526D4EE8086070323DEEC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E930AEDFC15A3E7192817815 /* Assets.xcassets */; };
 		EA0BEC3D7F34FFDA9D976063 /* Color+Stage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3054A548F22C9E30C0EDCD15 /* Color+Stage.swift */; };
+		F1A2B3C4D5E6F7081920ABCD /* WelcomeWalkthroughView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A2B3C4D5E6F7081920ABCE /* WelcomeWalkthroughView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -38,6 +39,7 @@
 		A2DE9CA55FE79FD1F1C08BF6 /* ActionButtons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionButtons.swift; sourceTree = "<group>"; };
 		E930AEDFC15A3E7192817815 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		EAE3A6F77A530DD96C39A256 /* Elasticity.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Elasticity.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F1A2B3C4D5E6F7081920ABCE /* WelcomeWalkthroughView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeWalkthroughView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -80,6 +82,7 @@
 			isa = PBXGroup;
 			children = (
 				5B0A33FB767B38B3120FDD4A /* MainView.swift */,
+				F1A2B3C4D5E6F7081920ABCE /* WelcomeWalkthroughView.swift */,
 				13DC9296796D47C4687384CC /* Components */,
 			);
 			path = Views;
@@ -224,6 +227,7 @@
 				C2CD048F9D78F7A45A87FA89 /* MainView.swift in Sources */,
 				CAE7F1F6AEF01B0232E4651A /* NeuralGlow.metal in Sources */,
 				D18829B7B8EE6D6DDF5253AD /* NeuronNetworkView.swift in Sources */,
+				F1A2B3C4D5E6F7081920ABCD /* WelcomeWalkthroughView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
