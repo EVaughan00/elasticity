@@ -16,6 +16,14 @@ enum HapticEngine {
         generator.impactOccurred(intensity: 0.78)
     }
 
+    // MARK: - Undo: light tap to confirm reversal
+
+    static func undoTap() {
+        let generator = UIImpactFeedbackGenerator(style: .light)
+        generator.prepare()
+        generator.impactOccurred(intensity: 0.50)
+    }
+
     // MARK: - Relapse: warning signal with a second beat
 
     static func relapseWarning() {

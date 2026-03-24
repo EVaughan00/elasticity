@@ -57,6 +57,13 @@ final class AppState {
     var triggerProgressAnimation: Bool = false
     var triggerRelapseAnimation: Bool = false
 
+    // Undo support – snapshot taken before each action
+    private(set) var canUndo: Bool = false
+    private var snapshotDay: Int = 0
+    private var snapshotRelapseIntensity: Double = 0
+    private var snapshotDailyLogKey: String?
+    private var snapshotLastActionDate: Date?
+
     // MARK: Computed
 
     var stage: Stage {
@@ -95,6 +102,7 @@ final class AppState {
     @discardableResult
     func markProgressed() -> Bool {
         guard canActToday else { return false }
+        takeSnapshot()
 
         let key = dateKey(for: Date())
         dailyLog[key] = .progressed
@@ -114,6 +122,7 @@ final class AppState {
     @discardableResult
     func markRelapsed() -> Bool {
         guard canActToday else { return false }
+        takeSnapshot()
 
         let key = dateKey(for: Date())
         dailyLog[key] = .relapsed
@@ -124,6 +133,34 @@ final class AppState {
         triggerRelapseAnimation = true
         save()
         return true
+    }
+
+    /// Reverts the last action taken today
+    @discardableResult
+    func undoLastAction() -> Bool {
+        guard canUndo else { return false }
+
+        // Remove today's log entry
+        if let key = snapshotDailyLogKey {
+            dailyLog.removeValue(forKey: key)
+        }
+
+        currentDay = snapshotDay
+        relapseIntensity = snapshotRelapseIntensity
+        lastActionDate = snapshotLastActionDate
+        canUndo = false
+
+        triggerProgressAnimation = true   // gentle visual reset
+        save()
+        return true
+    }
+
+    private func takeSnapshot() {
+        snapshotDay = currentDay
+        snapshotRelapseIntensity = relapseIntensity
+        snapshotDailyLogKey = dateKey(for: Date())
+        snapshotLastActionDate = lastActionDate
+        canUndo = true
     }
 
     // MARK: Debug (temporary – remove before release)

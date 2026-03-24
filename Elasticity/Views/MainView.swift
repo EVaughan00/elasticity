@@ -38,7 +38,8 @@ struct MainView: View {
                 ActionButtons(
                     appState:   appState,
                     onProgress: handleProgress,
-                    onRelapse:  handleRelapse
+                    onRelapse:  handleRelapse,
+                    onUndo:     handleUndo
                 )
                 .padding(.horizontal, 28)
                 .padding(.bottom, 48)
@@ -94,11 +95,21 @@ struct MainView: View {
 
     private var stageLabel: some View {
         Text(appState.stage.label.uppercased())
-            .font(.system(size: 11, weight: .light, design: .monospaced))
+            .font(.system(size: 12, weight: .regular, design: .monospaced))
             .tracking(4)
-            .foregroundStyle(Color.warmText.opacity(0.38))
+            .foregroundStyle(Color.warmText.opacity(0.55))
             .animation(.easeInOut(duration: 0.8), value: appState.stage.label)
             .frame(height: 20)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 6)
+            .background(
+                Capsule()
+                    .fill(Color.white.opacity(0.05))
+                    .overlay(
+                        Capsule()
+                            .stroke(Color.warmText.opacity(0.06), lineWidth: 0.5)
+                    )
+            )
     }
 
     // MARK: - Day Counter
@@ -118,7 +129,7 @@ struct MainView: View {
                     Text("\(appState.displayDay)")
                         .font(.system(size: 52, weight: .ultraLight, design: .rounded))
                         .foregroundStyle(Color.warmText)
-                        .contentTransition(.numericText(countsDown: false))
+                        .contentTransition(.numericText())
                         .animation(.spring(response: 0.5, dampingFraction: 0.75),
                                    value: appState.displayDay)
 
@@ -128,6 +139,17 @@ struct MainView: View {
                 }
             }
         }
+        .padding(.horizontal, 24)
+        .padding(.vertical, 12)
+        .background(
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .fill(Color.white.opacity(0.04))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .stroke(Color.warmText.opacity(0.05), lineWidth: 0.5)
+                )
+                .shadow(color: Color.black.opacity(0.3), radius: 20, y: 4)
+        )
     }
 
     // MARK: - Debug Stepper (temporary – remove before release)
@@ -191,6 +213,13 @@ struct MainView: View {
         let succeeded = appState.markRelapsed()
         guard succeeded else { return }
         HapticEngine.relapseWarning()
+        withAnimation { backgroundDay = appState.currentDay }
+    }
+
+    private func handleUndo() {
+        let succeeded = appState.undoLastAction()
+        guard succeeded else { return }
+        HapticEngine.undoTap()
         withAnimation { backgroundDay = appState.currentDay }
     }
 }
