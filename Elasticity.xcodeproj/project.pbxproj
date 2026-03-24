@@ -1,0 +1,445 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		403B517AF171CF7F3EFB54FD /* ActionButtons.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2DE9CA55FE79FD1F1C08BF6 /* ActionButtons.swift */; };
+		868CEDF0302C1700A40DFEE4 /* BrainAnimator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6655484B908D64D10E79505C /* BrainAnimator.swift */; };
+		87405DE59D9723D8D1E6CA60 /* ElasticityApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 963FD8EC8F769CE54AB477B8 /* ElasticityApp.swift */; };
+		940D1B2B15E49A2ED4702B50 /* HapticEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E470802797CB5C6AB2E2006 /* HapticEngine.swift */; };
+		9B707261DF5895F0E52F3803 /* BrainSceneView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7743B92271434B8C50077E65 /* BrainSceneView.swift */; };
+		A951D58FB6533310078DC919 /* BrainController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6975BA84087F2E415A9799C4 /* BrainController.swift */; };
+		C05D11E836AAC9608EFABC96 /* BrainScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55B965AFF76A32146AFB89F3 /* BrainScene.swift */; };
+		C2CD048F9D78F7A45A87FA89 /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B0A33FB767B38B3120FDD4A /* MainView.swift */; };
+		CAE7F1F6AEF01B0232E4651A /* NeuralGlow.metal in Sources */ = {isa = PBXBuildFile; fileRef = 7E5EFFB0F190FAD8F1BBA986 /* NeuralGlow.metal */; };
+		CE45A6CABAA47C98858C522A /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C445DEC9ED0F82F4E390C06 /* AppState.swift */; };
+		D18829B7B8EE6D6DDF5253AD /* NeuronNetworkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48F254121D9D5975452E0C77 /* NeuronNetworkView.swift */; };
+		E75526D4EE8086070323DEEC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E930AEDFC15A3E7192817815 /* Assets.xcassets */; };
+		EA0BEC3D7F34FFDA9D976063 /* Color+Stage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3054A548F22C9E30C0EDCD15 /* Color+Stage.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0C445DEC9ED0F82F4E390C06 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		3054A548F22C9E30C0EDCD15 /* Color+Stage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Stage.swift"; sourceTree = "<group>"; };
+		4743C4A7EF965660B153DFA9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		48F254121D9D5975452E0C77 /* NeuronNetworkView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NeuronNetworkView.swift; sourceTree = "<group>"; };
+		55B965AFF76A32146AFB89F3 /* BrainScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrainScene.swift; sourceTree = "<group>"; };
+		5B0A33FB767B38B3120FDD4A /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
+		6655484B908D64D10E79505C /* BrainAnimator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrainAnimator.swift; sourceTree = "<group>"; };
+		6975BA84087F2E415A9799C4 /* BrainController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrainController.swift; sourceTree = "<group>"; };
+		7743B92271434B8C50077E65 /* BrainSceneView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrainSceneView.swift; sourceTree = "<group>"; };
+		7E5EFFB0F190FAD8F1BBA986 /* NeuralGlow.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = NeuralGlow.metal; sourceTree = "<group>"; };
+		963FD8EC8F769CE54AB477B8 /* ElasticityApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ElasticityApp.swift; sourceTree = "<group>"; };
+		9E470802797CB5C6AB2E2006 /* HapticEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticEngine.swift; sourceTree = "<group>"; };
+		A2DE9CA55FE79FD1F1C08BF6 /* ActionButtons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionButtons.swift; sourceTree = "<group>"; };
+		E930AEDFC15A3E7192817815 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		EAE3A6F77A530DD96C39A256 /* Elasticity.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Elasticity.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		13DC9296796D47C4687384CC /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				A2DE9CA55FE79FD1F1C08BF6 /* ActionButtons.swift */,
+				7743B92271434B8C50077E65 /* BrainSceneView.swift */,
+				48F254121D9D5975452E0C77 /* NeuronNetworkView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		1C9D7B3305063D3F7EDDA4B2 = {
+			isa = PBXGroup;
+			children = (
+				CB17199230F730B9E8761DBD /* Elasticity */,
+				C37896F24F12D0E8B8B004C8 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		3B636183B499A0091F74924F /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				E930AEDFC15A3E7192817815 /* Assets.xcassets */,
+				4743C4A7EF965660B153DFA9 /* Info.plist */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		40C35906EA0D3A25F600EA71 /* Shaders */ = {
+			isa = PBXGroup;
+			children = (
+				7E5EFFB0F190FAD8F1BBA986 /* NeuralGlow.metal */,
+			);
+			path = Shaders;
+			sourceTree = "<group>";
+		};
+		462D26AABF9AAEECA1247C20 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				5B0A33FB767B38B3120FDD4A /* MainView.swift */,
+				13DC9296796D47C4687384CC /* Components */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		60BD85E0F3D9AB70D351492B /* Brain */ = {
+			isa = PBXGroup;
+			children = (
+				6655484B908D64D10E79505C /* BrainAnimator.swift */,
+				55B965AFF76A32146AFB89F3 /* BrainScene.swift */,
+			);
+			path = Brain;
+			sourceTree = "<group>";
+		};
+		AA4E2BAB7235D3F10125C188 /* Controllers */ = {
+			isa = PBXGroup;
+			children = (
+				6975BA84087F2E415A9799C4 /* BrainController.swift */,
+			);
+			path = Controllers;
+			sourceTree = "<group>";
+		};
+		C37896F24F12D0E8B8B004C8 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				EAE3A6F77A530DD96C39A256 /* Elasticity.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C5AF321E772C2A5ACCAF8346 /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				3054A548F22C9E30C0EDCD15 /* Color+Stage.swift */,
+				9E470802797CB5C6AB2E2006 /* HapticEngine.swift */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+		C6DF2322F097999D93F410F9 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				0C445DEC9ED0F82F4E390C06 /* AppState.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		CB17199230F730B9E8761DBD /* Elasticity */ = {
+			isa = PBXGroup;
+			children = (
+				963FD8EC8F769CE54AB477B8 /* ElasticityApp.swift */,
+				60BD85E0F3D9AB70D351492B /* Brain */,
+				AA4E2BAB7235D3F10125C188 /* Controllers */,
+				C5AF321E772C2A5ACCAF8346 /* Extensions */,
+				C6DF2322F097999D93F410F9 /* Models */,
+				3B636183B499A0091F74924F /* Resources */,
+				40C35906EA0D3A25F600EA71 /* Shaders */,
+				462D26AABF9AAEECA1247C20 /* Views */,
+			);
+			path = Elasticity;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		6223BF544D3395526FA7F601 /* Elasticity */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C2B2F54A022827E6D691BB57 /* Build configuration list for PBXNativeTarget "Elasticity" */;
+			buildPhases = (
+				8895ED3BDB293EE65A7C6523 /* Sources */,
+				2DD501FA58A938C6D5BBF392 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Elasticity;
+			packageProductDependencies = (
+			);
+			productName = Elasticity;
+			productReference = EAE3A6F77A530DD96C39A256 /* Elasticity.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		BB4F3BE0ADE485E1A38BA97D /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1540;
+				TargetAttributes = {
+					6223BF544D3395526FA7F601 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 357875B2B566F4458CA308EF /* Build configuration list for PBXProject "Elasticity" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 1C9D7B3305063D3F7EDDA4B2;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = C37896F24F12D0E8B8B004C8 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6223BF544D3395526FA7F601 /* Elasticity */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		2DD501FA58A938C6D5BBF392 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E75526D4EE8086070323DEEC /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8895ED3BDB293EE65A7C6523 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				403B517AF171CF7F3EFB54FD /* ActionButtons.swift in Sources */,
+				CE45A6CABAA47C98858C522A /* AppState.swift in Sources */,
+				868CEDF0302C1700A40DFEE4 /* BrainAnimator.swift in Sources */,
+				A951D58FB6533310078DC919 /* BrainController.swift in Sources */,
+				C05D11E836AAC9608EFABC96 /* BrainScene.swift in Sources */,
+				9B707261DF5895F0E52F3803 /* BrainSceneView.swift in Sources */,
+				EA0BEC3D7F34FFDA9D976063 /* Color+Stage.swift in Sources */,
+				87405DE59D9723D8D1E6CA60 /* ElasticityApp.swift in Sources */,
+				940D1B2B15E49A2ED4702B50 /* HapticEngine.swift in Sources */,
+				C2CD048F9D78F7A45A87FA89 /* MainView.swift in Sources */,
+				CAE7F1F6AEF01B0232E4651A /* NeuralGlow.metal in Sources */,
+				D18829B7B8EE6D6DDF5253AD /* NeuronNetworkView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		29250EF4E2F6AA9CCD396321 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 3SDJU8WC7V;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				INFOPLIST_FILE = Elasticity/Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.elasticity.app;
+				PRODUCT_NAME = Elasticity;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		29AB32A2D65F130D6FAFE0C6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.10;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		34019B810D5865FF205A0728 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.10;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		B336F135858B19D25EA1B28D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 3SDJU8WC7V;
+				ENABLE_BITCODE = NO;
+				INFOPLIST_FILE = Elasticity/Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.elasticity.app;
+				PRODUCT_NAME = Elasticity;
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule";
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		357875B2B566F4458CA308EF /* Build configuration list for PBXProject "Elasticity" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				34019B810D5865FF205A0728 /* Debug */,
+				29AB32A2D65F130D6FAFE0C6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C2B2F54A022827E6D691BB57 /* Build configuration list for PBXNativeTarget "Elasticity" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				29250EF4E2F6AA9CCD396321 /* Debug */,
+				B336F135858B19D25EA1B28D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = BB4F3BE0ADE485E1A38BA97D /* Project object */;
+}
