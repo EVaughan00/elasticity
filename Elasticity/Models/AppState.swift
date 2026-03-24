@@ -57,6 +57,18 @@ final class AppState {
     var triggerProgressAnimation: Bool = false
     var triggerRelapseAnimation: Bool = false
 
+    /// Snapshot of state before the last action, enabling a single undo
+    private(set) var canUndo: Bool = false
+    private var undoSnapshot: UndoSnapshot?
+
+    private struct UndoSnapshot {
+        let currentDay: Int
+        let dailyLog: [String: DayAction]
+        let lastActionDate: Date?
+        let relapseIntensity: Double
+        let dateKey: String
+    }
+
     // MARK: Computed
 
     var stage: Stage {
@@ -97,6 +109,8 @@ final class AppState {
         guard canActToday else { return false }
 
         let key = dateKey(for: Date())
+        saveUndoSnapshot(key: key)
+
         dailyLog[key] = .progressed
         currentDay = min(currentDay + 1, 90)
         lastActionDate = Date()
@@ -116,6 +130,8 @@ final class AppState {
         guard canActToday else { return false }
 
         let key = dateKey(for: Date())
+        saveUndoSnapshot(key: key)
+
         dailyLog[key] = .relapsed
         currentDay = min(currentDay + 1, 90)
         lastActionDate = Date()
@@ -124,6 +140,34 @@ final class AppState {
         triggerRelapseAnimation = true
         save()
         return true
+    }
+
+    /// Reverts the last action taken today
+    @discardableResult
+    func undoLastAction() -> Bool {
+        guard let snapshot = undoSnapshot, canUndo else { return false }
+
+        currentDay = snapshot.currentDay
+        dailyLog = snapshot.dailyLog
+        lastActionDate = snapshot.lastActionDate
+        relapseIntensity = snapshot.relapseIntensity
+
+        undoSnapshot = nil
+        canUndo = false
+
+        save()
+        return true
+    }
+
+    private func saveUndoSnapshot(key: String) {
+        undoSnapshot = UndoSnapshot(
+            currentDay: currentDay,
+            dailyLog: dailyLog,
+            lastActionDate: lastActionDate,
+            relapseIntensity: relapseIntensity,
+            dateKey: key
+        )
+        canUndo = true
     }
 
     // MARK: Persistence

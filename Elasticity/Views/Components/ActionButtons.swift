@@ -9,6 +9,7 @@ struct ActionButtons: View {
     let appState:   AppState
     let onProgress: () -> Void
     let onRelapse:  () -> Void
+    let onUndo:     () -> Void
 
     @State private var progressPressed = false
     @State private var relapsePressed  = false
@@ -96,16 +97,50 @@ struct ActionButtons: View {
     // MARK: - Done label (already tapped today)
 
     private var doneLabel: some View {
-        VStack(spacing: 6) {
-            Image(systemName: todayWasRelapse ? "arrow.trianglehead.counterclockwise" : "checkmark")
-                .font(.system(size: 18, weight: .light))
-                .foregroundStyle(.white.opacity(0.45))
+        VStack(spacing: 10) {
+            VStack(spacing: 6) {
+                Image(systemName: todayWasRelapse ? "arrow.trianglehead.counterclockwise" : "checkmark")
+                    .font(.system(size: 18, weight: .light))
+                    .foregroundStyle(.white.opacity(0.45))
 
-            Text(todayWasRelapse ? "Tomorrow is another chance." : "See you tomorrow.")
-                .font(.system(size: 14, weight: .light, design: .rounded))
-                .foregroundStyle(.white.opacity(0.40))
-                .tracking(0.5)
+                Text(todayWasRelapse ? "Tomorrow is another chance." : "See you tomorrow.")
+                    .font(.system(size: 14, weight: .light, design: .rounded))
+                    .foregroundStyle(.white.opacity(0.40))
+                    .tracking(0.5)
+            }
+
+            if appState.canUndo {
+                undoButton
+                    .transition(.opacity.combined(with: .scale(scale: 0.9)))
+            }
         }
-        .frame(height: 54)
+        .frame(minHeight: 54)
+    }
+
+    // MARK: - Undo button
+
+    private var undoButton: some View {
+        Button {
+            onUndo()
+        } label: {
+            HStack(spacing: 5) {
+                Image(systemName: "arrow.uturn.backward")
+                    .font(.system(size: 11, weight: .medium))
+                Text("Undo")
+                    .font(.system(size: 12, weight: .medium, design: .rounded))
+            }
+            .foregroundStyle(.white.opacity(0.45))
+            .padding(.horizontal, 16)
+            .padding(.vertical, 8)
+            .background(
+                Capsule()
+                    .fill(.white.opacity(0.08))
+                    .overlay(
+                        Capsule()
+                            .stroke(.white.opacity(0.15), lineWidth: 0.5)
+                    )
+            )
+        }
+        .buttonStyle(.plain)
     }
 }
