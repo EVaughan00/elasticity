@@ -53,6 +53,9 @@ final class AppState {
     // Decays from 1.0 → 0.0 with each "Progressed" tap after a relapse
     private(set) var relapseIntensity: Double = 0.0
 
+    // MARK: Walkthrough
+    private(set) var hasSeenWalkthrough: Bool = false
+
     // MARK: Transient (not persisted)
     var triggerProgressAnimation: Bool = false
     var triggerRelapseAnimation: Bool = false
@@ -163,6 +166,11 @@ final class AppState {
         canUndo = true
     }
 
+    func completeWalkthrough() {
+        hasSeenWalkthrough = true
+        UserDefaults.standard.set(true, forKey: Keys.hasSeenWalkthrough)
+    }
+
     // MARK: Debug (temporary – remove before release)
 
     func debugSetDay(_ day: Int) {
@@ -174,6 +182,7 @@ final class AppState {
 
     func load() {
         let d = UserDefaults.standard
+        hasSeenWalkthrough = d.bool(forKey: Keys.hasSeenWalkthrough)
         currentDay        = d.integer(forKey: Keys.currentDay)
         startDate         = d.object(forKey: Keys.startDate) as? Date
         lastActionDate    = d.object(forKey: Keys.lastActionDate) as? Date
@@ -213,6 +222,7 @@ final class AppState {
         static let dailyLog         = "elasticity.dailyLog"
         static let lastActionDate   = "elasticity.lastActionDate"
         static let relapseIntensity = "elasticity.relapseIntensity"
+        static let hasSeenWalkthrough = "elasticity.hasSeenWalkthrough"
     }
 }
 

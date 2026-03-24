@@ -6,6 +6,7 @@ struct MainView: View {
     @State private var backgroundDay: Int = 0
     @State private var progressFlashDate: Date = .distantPast
     @State private var relapseFlashDate:  Date = .distantPast
+    @State private var showWalkthrough: Bool = false
 
     var body: some View {
         ZStack {
@@ -50,6 +51,13 @@ struct MainView: View {
         .onAppear {
             appState.load()
             backgroundDay = appState.currentDay
+            showWalkthrough = !appState.hasSeenWalkthrough
+        }
+        .fullScreenCover(isPresented: $showWalkthrough) {
+            WelcomeWalkthroughView {
+                appState.completeWalkthrough()
+                showWalkthrough = false
+            }
         }
         .onChange(of: appState.triggerProgressAnimation) { _, triggered in
             guard triggered else { return }
