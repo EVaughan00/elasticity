@@ -6,18 +6,46 @@ struct NeuronNetworkView: View {
     let progressFlashDate: Date
     let relapseFlashDate: Date
 
+    @State private var physics = NeuralPhysicsState()
+
     var body: some View {
         TimelineView(.animation) { timeline in
             let now = timeline.date.timeIntervalSinceReferenceDate
             Canvas { ctx, size in
+                physics.step(now: now)
                 render(ctx: &ctx, size: size, now: now)
             }
+            .gesture(neuronDragGesture)
         }
+    }
+
+    // MARK: - Drag Gesture
+
+    private var neuronDragGesture: some Gesture {
+        DragGesture(minimumDistance: 0)
+            .onChanged { value in
+                if physics.draggedIndex == nil {
+                    // Begin drag — find nearest neuron
+                    if let idx = physics.hitTest(at: value.startLocation,
+                                                 size: physics.lastSize) {
+                        physics.beginDrag(index: idx)
+                        HapticEngine.lightTap()
+                    }
+                }
+                if physics.draggedIndex != nil {
+                    physics.updateDrag(screenPos: value.location)
+                }
+            }
+            .onEnded { _ in
+                physics.endDrag()
+            }
     }
 
     // MARK: - Render Pipeline
 
     private func render(ctx: inout GraphicsContext, size: CGSize, now: Double) {
+        physics.lastSize = size
+
         let pFlash = max(0, 1 - Date().timeIntervalSince(progressFlashDate) / 1.2)
         let rFlash = max(0, 1 - Date().timeIntervalSince(relapseFlashDate) / 1.5)
 
@@ -173,7 +201,7 @@ struct NeuronNetworkView: View {
                                  now: Double, color: Color,
                                  pFlash: Double, rFlash: Double) {
         for (idx, neuron) in Layout.neurons.enumerated() {
-            let pos = screenPos(neuron.pos, size: size)
+            let pos = screenPos(physics.positions[idx], size: size)
             let breathe = 1.0 + sin(now * 1.5 + Double(idx) * 0.9) * 0.1
             let flashScale = 1.0 + pFlash * 0.45 + rFlash * 0.35
             let sz: CGFloat = 24 * neuron.size * breathe * flashScale
@@ -191,7 +219,7 @@ struct NeuronNetworkView: View {
                                   now: Double, color: Color,
                                   pFlash: Double, rFlash: Double) {
         for (idx, neuron) in Layout.neurons.enumerated() {
-            let pos = screenPos(neuron.pos, size: size)
+            let pos = screenPos(physics.positions[idx], size: size)
             let breathe = 1.0 + sin(now * 1.5 + Double(idx) * 0.9) * 0.1
             let flashScale = 1.0 + pFlash * 0.3 + rFlash * 0.22
             let baseSz: CGFloat = 6.5 * neuron.size * breathe * flashScale
@@ -228,9 +256,8 @@ struct NeuronNetworkView: View {
 
     private func endpoints(_ conn: Layout.ConnDef,
                            size: CGSize) -> (CGPoint, CGPoint) {
-        let n = Layout.neurons
-        return (screenPos(n[conn.from].pos, size: size),
-                screenPos(n[conn.to].pos, size: size))
+        return (screenPos(physics.positions[conn.from], size: size),
+                screenPos(physics.positions[conn.to], size: size))
     }
 
     private func midpoint(_ idx: Int, from: CGPoint, to: CGPoint) -> CGPoint {
@@ -258,9 +285,195 @@ struct NeuronNetworkView: View {
     }
 }
 
+// MARK: - Neural Physics State
+
+/// Force-directed physics simulation for the neuron graph.
+/// Runs in normalized coordinate space (matching Layout.neurons).
+///
+/// Forces:
+/// - Anchor spring: pulls each node back to its Layout rest position
+/// - Edge spring: maintains natural distance between connected nodes
+/// - Damping: decays velocity to settle the graph
+/// - Drag: pinned node follows the user's finger
+@Observable
+final class NeuralPhysicsState {
+
+    var positions: [CGPoint]
+    var lastSize: CGSize = .zero
+
+    private var velocities: [(x: Double, y: Double)]
+    private(set) var draggedIndex: Int?
+    private var dragNormalized: CGPoint = .zero
+    private var lastStepTime: Double = 0
+
+    // Physics constants (tuned for normalized 0–1 coordinate space)
+    private let anchorStiffness: Double  = 14.0
+    private let edgeStiffness: Double    = 22.0
+    private let damping: Double          = 7.5
+    private let dragStiffness: Double    = 60.0
+    private let maxVelocity: Double      = 1.5
+
+    init() {
+        positions = Layout.neurons.map(\.pos)
+        velocities = Array(repeating: (0, 0), count: Layout.neurons.count)
+    }
+
+    // MARK: - Simulation
+
+    func step(now: Double) {
+        guard lastStepTime > 0 else {
+            lastStepTime = now
+            return
+        }
+
+        let dt = min(now - lastStepTime, 1.0 / 30.0)
+        lastStepTime = now
+        guard dt > 0.0001 else { return }
+
+        for i in positions.indices {
+            if i == draggedIndex {
+                // Pinned: spring toward drag target
+                let toTarget = (x: dragNormalized.x - positions[i].x,
+                                y: dragNormalized.y - positions[i].y)
+                velocities[i] = (toTarget.x * dragStiffness,
+                                 toTarget.y * dragStiffness)
+            } else {
+                var fx = 0.0, fy = 0.0
+
+                // 1. Anchor spring — pull back to rest position
+                let rest = Layout.neurons[i].pos
+                fx += (rest.x - positions[i].x) * anchorStiffness
+                fy += (rest.y - positions[i].y) * anchorStiffness
+
+                // 2. Edge springs — connected neighbors
+                for conn in Layout.connections {
+                    let other: Int
+                    if conn.from == i { other = conn.to }
+                    else if conn.to == i { other = conn.from }
+                    else { continue }
+
+                    let dx = positions[other].x - positions[i].x
+                    let dy = positions[other].y - positions[i].y
+                    let dist = sqrt(dx * dx + dy * dy)
+
+                    let restDx = Layout.neurons[other].pos.x - Layout.neurons[i].pos.x
+                    let restDy = Layout.neurons[other].pos.y - Layout.neurons[i].pos.y
+                    let restDist = sqrt(restDx * restDx + restDy * restDy)
+
+                    guard dist > 0.0001 else { continue }
+                    let stretch = dist - restDist
+                    fx += (dx / dist) * stretch * edgeStiffness
+                    fy += (dy / dist) * stretch * edgeStiffness
+                }
+
+                // 3. Damping
+                fx -= velocities[i].x * damping
+                fy -= velocities[i].y * damping
+
+                // Integrate
+                velocities[i].x += fx * dt
+                velocities[i].y += fy * dt
+            }
+
+            // Clamp velocity
+            let speed = sqrt(velocities[i].x * velocities[i].x +
+                             velocities[i].y * velocities[i].y)
+            if speed > maxVelocity {
+                velocities[i].x = velocities[i].x / speed * maxVelocity
+                velocities[i].y = velocities[i].y / speed * maxVelocity
+            }
+
+            // Update position
+            positions[i] = CGPoint(
+                x: positions[i].x + velocities[i].x * dt,
+                y: positions[i].y + velocities[i].y * dt
+            )
+        }
+    }
+
+    // MARK: - Drag interaction
+
+    func hitTest(at screenPoint: CGPoint, size: CGSize) -> Int? {
+        guard size.width > 0, size.height > 0 else { return nil }
+
+        let hitRadius: CGFloat = 44 // points — generous touch target
+        var bestIdx: Int?
+        var bestDist: CGFloat = .greatestFiniteMagnitude
+
+        for (i, pos) in positions.enumerated() {
+            let sp = Self.toScreen(pos, size: size)
+            let dx = sp.x - screenPoint.x
+            let dy = sp.y - screenPoint.y
+            let dist = sqrt(dx * dx + dy * dy)
+            if dist < hitRadius && dist < bestDist {
+                bestDist = dist
+                bestIdx = i
+            }
+        }
+        return bestIdx
+    }
+
+    func beginDrag(index: Int) {
+        draggedIndex = index
+        dragNormalized = positions[index]
+        velocities[index] = (0, 0)
+    }
+
+    func updateDrag(screenPos: CGPoint) {
+        guard lastSize.width > 0 else { return }
+        dragNormalized = Self.toNormalized(screenPos, size: lastSize)
+    }
+
+    func endDrag() {
+        if let idx = draggedIndex {
+            velocities[idx] = (0, 0)
+        }
+        draggedIndex = nil
+    }
+
+    // MARK: - Coordinate conversion
+
+    /// Normalized (Layout) → screen, matching NeuronNetworkView.screenPos
+    static func toScreen(_ raw: CGPoint, size: CGSize) -> CGPoint {
+        let b = Layout.bounds
+        let nx = b.spanX > 0 ? (raw.x - b.minX) / b.spanX : 0.5
+        let ny = b.spanY > 0 ? (raw.y - b.minY) / b.spanY : 0.5
+        let padH: CGFloat = 0.15
+        let padV: CGFloat = 0.14
+        return CGPoint(
+            x: (padH + nx * (1 - 2 * padH)) * size.width,
+            y: (padV + ny * (1 - 2 * padV)) * size.height
+        )
+    }
+
+    /// Screen → normalized (Layout), inverse of toScreen
+    static func toNormalized(_ screen: CGPoint, size: CGSize) -> CGPoint {
+        let padH: CGFloat = 0.15
+        let padV: CGFloat = 0.14
+        let b = Layout.bounds
+
+        let nx = (screen.x / size.width - padH) / (1 - 2 * padH)
+        let ny = (screen.y / size.height - padV) / (1 - 2 * padV)
+
+        return CGPoint(
+            x: b.minX + nx * b.spanX,
+            y: b.minY + ny * b.spanY
+        )
+    }
+}
+
+// MARK: - HapticEngine extension
+
+extension HapticEngine {
+    static func lightTap() {
+        let generator = UIImpactFeedbackGenerator(style: .light)
+        generator.impactOccurred(intensity: 0.5)
+    }
+}
+
 // MARK: - Layout Data
 
-private enum Layout {
+enum Layout {
 
     struct NeuronDef {
         let pos: CGPoint
