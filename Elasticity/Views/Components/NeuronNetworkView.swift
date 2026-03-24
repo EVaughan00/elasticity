@@ -246,8 +246,8 @@ struct NeuronNetworkView: View {
         let b = Layout.bounds
         let nx = b.spanX > 0 ? (raw.x - b.minX) / b.spanX : 0.5
         let ny = b.spanY > 0 ? (raw.y - b.minY) / b.spanY : 0.5
-        let padH: CGFloat = 0.15
-        let padV: CGFloat = 0.14
+        let padH: CGFloat = -0.06
+        let padV: CGFloat = -0.05
         return CGPoint(
             x: (padH + nx * (1 - 2 * padH)) * size.width,
             y: (padV + ny * (1 - 2 * padV)) * size.height
@@ -438,8 +438,8 @@ final class NeuralPhysicsState {
         let b = Layout.bounds
         let nx = b.spanX > 0 ? (raw.x - b.minX) / b.spanX : 0.5
         let ny = b.spanY > 0 ? (raw.y - b.minY) / b.spanY : 0.5
-        let padH: CGFloat = 0.15
-        let padV: CGFloat = 0.14
+        let padH: CGFloat = -0.06
+        let padV: CGFloat = -0.05
         return CGPoint(
             x: (padH + nx * (1 - 2 * padH)) * size.width,
             y: (padV + ny * (1 - 2 * padV)) * size.height
@@ -448,8 +448,8 @@ final class NeuralPhysicsState {
 
     /// Screen → normalized (Layout), inverse of toScreen
     static func toNormalized(_ screen: CGPoint, size: CGSize) -> CGPoint {
-        let padH: CGFloat = 0.15
-        let padV: CGFloat = 0.14
+        let padH: CGFloat = -0.06
+        let padV: CGFloat = -0.05
         let b = Layout.bounds
 
         let nx = (screen.x / size.width - padH) / (1 - 2 * padH)
@@ -493,9 +493,10 @@ enum Layout {
         let reversed: Bool
     }
 
-    static let ambientCount = 22
+    static let ambientCount = 36
 
     static let neurons: [NeuronDef] = [
+        // ── Original core neurons (0–15) ──
         NeuronDef(pos: CGPoint(x: 0.15, y: 0.08), size: 0.85),
         NeuronDef(pos: CGPoint(x: 0.50, y: 0.05), size: 1.0),
         NeuronDef(pos: CGPoint(x: 0.83, y: 0.11), size: 0.90),
@@ -512,6 +513,25 @@ enum Layout {
         NeuronDef(pos: CGPoint(x: 0.74, y: 0.56), size: 0.95),
         NeuronDef(pos: CGPoint(x: 0.32, y: 0.67), size: 1.0),
         NeuronDef(pos: CGPoint(x: 0.63, y: 0.65), size: 0.88),
+        // ── Edge neurons extending beyond the screen (16–29) ──
+        // Top edge
+        NeuronDef(pos: CGPoint(x: -0.10, y: -0.12), size: 0.90),  // 16
+        NeuronDef(pos: CGPoint(x: 0.32,  y: -0.14), size: 0.85),  // 17
+        NeuronDef(pos: CGPoint(x: 0.68,  y: -0.10), size: 0.92),  // 18
+        NeuronDef(pos: CGPoint(x: 1.05,  y: -0.06), size: 0.82),  // 19
+        // Left edge
+        NeuronDef(pos: CGPoint(x: -0.14, y: 0.18),  size: 0.88),  // 20
+        NeuronDef(pos: CGPoint(x: -0.11, y: 0.52),  size: 0.92),  // 21
+        NeuronDef(pos: CGPoint(x: -0.08, y: 0.78),  size: 0.85),  // 22
+        // Right edge
+        NeuronDef(pos: CGPoint(x: 1.08,  y: 0.20),  size: 0.90),  // 23
+        NeuronDef(pos: CGPoint(x: 1.10,  y: 0.50),  size: 0.88),  // 24
+        NeuronDef(pos: CGPoint(x: 1.06,  y: 0.72),  size: 0.84),  // 25
+        // Bottom edge
+        NeuronDef(pos: CGPoint(x: 0.05,  y: 0.84),  size: 0.90),  // 26
+        NeuronDef(pos: CGPoint(x: 0.38,  y: 0.86),  size: 0.95),  // 27
+        NeuronDef(pos: CGPoint(x: 0.72,  y: 0.82),  size: 0.88),  // 28
+        NeuronDef(pos: CGPoint(x: 1.02,  y: 0.80),  size: 0.85),  // 29
     ]
 
     struct Bounds {
@@ -529,6 +549,7 @@ enum Layout {
     }()
 
     static let connections: [ConnDef] = [
+        // ── Original core connections (0–33) ──
         ConnDef(from: 0,  to: 1),
         ConnDef(from: 0,  to: 3),
         ConnDef(from: 0,  to: 5),
@@ -563,6 +584,58 @@ enum Layout {
         ConnDef(from: 12, to: 15),
         ConnDef(from: 13, to: 15),
         ConnDef(from: 14, to: 15),
+        // ── Edge-to-core connections ──
+        // Top edge neurons reaching into the core
+        ConnDef(from: 16, to: 0),   // top-left → core 0
+        ConnDef(from: 16, to: 20),  // top-left corner chain
+        ConnDef(from: 17, to: 0),   // top-center-left → core 0
+        ConnDef(from: 17, to: 1),   // top-center-left → core 1
+        ConnDef(from: 17, to: 3),   // top-center-left → core 3
+        ConnDef(from: 18, to: 1),   // top-center-right → core 1
+        ConnDef(from: 18, to: 2),   // top-center-right → core 2
+        ConnDef(from: 18, to: 4),   // top-center-right → core 4
+        ConnDef(from: 19, to: 2),   // top-right → core 2
+        ConnDef(from: 19, to: 23),  // top-right corner chain
+        // Left edge neurons reaching into the core
+        ConnDef(from: 20, to: 0),   // left-upper → core 0
+        ConnDef(from: 20, to: 5),   // left-upper → core 5
+        ConnDef(from: 21, to: 5),   // left-middle → core 5
+        ConnDef(from: 21, to: 8),   // left-middle → core 8
+        ConnDef(from: 21, to: 11),  // left-middle → core 11
+        ConnDef(from: 22, to: 11),  // left-lower → core 11
+        ConnDef(from: 22, to: 14),  // left-lower → core 14
+        ConnDef(from: 22, to: 26),  // left-lower → bottom-left chain
+        // Right edge neurons reaching into the core
+        ConnDef(from: 23, to: 2),   // right-upper → core 2
+        ConnDef(from: 23, to: 7),   // right-upper → core 7
+        ConnDef(from: 24, to: 7),   // right-middle → core 7
+        ConnDef(from: 24, to: 10),  // right-middle → core 10
+        ConnDef(from: 24, to: 13),  // right-middle → core 13
+        ConnDef(from: 25, to: 10),  // right-lower → core 10
+        ConnDef(from: 25, to: 13),  // right-lower → core 13
+        ConnDef(from: 25, to: 15),  // right-lower → core 15
+        ConnDef(from: 25, to: 29),  // right-lower → bottom-right chain
+        // Bottom edge neurons reaching into the core
+        ConnDef(from: 26, to: 11),  // bottom-left → core 11
+        ConnDef(from: 26, to: 14),  // bottom-left → core 14
+        ConnDef(from: 27, to: 14),  // bottom-center → core 14
+        ConnDef(from: 27, to: 12),  // bottom-center → core 12
+        ConnDef(from: 27, to: 15),  // bottom-center → core 15
+        ConnDef(from: 28, to: 15),  // bottom-center-right → core 15
+        ConnDef(from: 28, to: 13),  // bottom-center-right → core 13
+        ConnDef(from: 29, to: 13),  // bottom-right → core 13
+        ConnDef(from: 29, to: 10),  // bottom-right → core 10
+        // ── Edge-to-edge connections (perimeter chain) ──
+        ConnDef(from: 16, to: 17),  // top chain
+        ConnDef(from: 17, to: 18),
+        ConnDef(from: 18, to: 19),
+        ConnDef(from: 20, to: 21),  // left chain
+        ConnDef(from: 21, to: 22),
+        ConnDef(from: 23, to: 24),  // right chain
+        ConnDef(from: 24, to: 25),
+        ConnDef(from: 26, to: 27),  // bottom chain
+        ConnDef(from: 27, to: 28),
+        ConnDef(from: 28, to: 29),
     ]
 
     static let particles: [ParticleDef] = {
