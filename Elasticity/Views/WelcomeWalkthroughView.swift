@@ -115,7 +115,7 @@ struct WelcomeWalkthroughView: View {
         WalkthroughPage(
             icon: "brain.head.profile",
             title: "Welcome to\nElasticity",
-            body: "This app is built on one idea: your brain can heal itself.\n\nOver 90 days, your neural pathways physically rewire. Old patterns weaken. New ones form. This is neuroplasticity — and it's already happening inside you.",
+            bodyText: "This app is built on one idea: your brain can heal itself.\n\nOver 90 days, your neural pathways physically rewire. Old patterns weaken. New ones form. This is neuroplasticity — and it's already happening inside you.",
             accent: Color.warmAmber
         )
     }
@@ -124,7 +124,7 @@ struct WelcomeWalkthroughView: View {
         WalkthroughPage(
             icon: "calendar.badge.clock",
             title: "One Day\nat a Time",
-            body: "Each day, you'll check in with one simple action.\n\nNo journals. No complex tracking. Just one honest tap to mark your day. The app does the rest — translating your journey into a living picture of your brain rewiring in real time.",
+            bodyText: "Each day, you'll check in with one simple action.\n\nNo journals. No complex tracking. Just one honest tap to mark your day. The app does the rest — translating your journey into a living picture of your brain rewiring in real time.",
             accent: Color.warmGold
         )
     }
@@ -153,7 +153,7 @@ struct WelcomeWalkthroughView: View {
                 }
             ),
             title: "Logging a\nGood Day",
-            body: "Had a day without using? Tap the golden checkmark.\n\nYour brain's healthy pathways grow a little stronger. The visualization evolves. You're not just counting days — you're watching real change happen.",
+            bodyText: "Had a day without using? Tap the golden checkmark.\n\nYour brain's healthy pathways grow a little stronger. The visualization evolves. You're not just counting days — you're watching real change happen.",
             accent: Color(red: 0.96, green: 0.68, blue: 0.32)
         )
     }
@@ -182,7 +182,7 @@ struct WelcomeWalkthroughView: View {
                 }
             ),
             title: "If You\nRelapse",
-            body: "A slip doesn't erase your progress. Tap the relapse button honestly.\n\nThe brain flares briefly — but your day count keeps moving forward. Science shows that neural healing isn't reset by a single setback. Every sober day still counts.",
+            bodyText: "A slip doesn't erase your progress. Tap the relapse button honestly.\n\nThe brain flares briefly — but your day count keeps moving forward. Science shows that neural healing isn't reset by a single setback. Every sober day still counts.",
             accent: Color(red: 0.85, green: 0.55, blue: 0.40)
         )
     }
@@ -191,7 +191,7 @@ struct WelcomeWalkthroughView: View {
         WalkthroughPage(
             icon: "sparkles",
             title: "Your Brain\nOver 90 Days",
-            body: """
+            bodyText: """
             Watch your brain transform through four stages:
 
             Days 1–14 · Withdrawal
@@ -218,7 +218,7 @@ private struct WalkthroughPage: View {
     var icon: String?
     var iconView: AnyView?
     let title: String
-    let body: String
+    let bodyText: String
     let accent: Color
 
     @State private var appeared = false
@@ -248,7 +248,7 @@ private struct WalkthroughPage: View {
                 .padding(.bottom, 20)
 
             // Body
-            Text(body)
+            Text(bodyText)
                 .font(.system(size: 15, weight: .light, design: .rounded))
                 .foregroundStyle(Color.warmText.opacity(0.65))
                 .multilineTextAlignment(.center)

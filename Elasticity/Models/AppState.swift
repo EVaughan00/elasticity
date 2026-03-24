@@ -129,7 +129,7 @@ final class AppState {
 
         let key = dateKey(for: Date())
         dailyLog[key] = .relapsed
-        currentDay = min(currentDay + 1, 90)
+        currentDay = currentDay <= 3 ? 0 : currentDay - 3
         lastActionDate = Date()
         relapseIntensity = 1.0
 
@@ -193,6 +193,22 @@ final class AppState {
             dailyLog = decoded
         }
 
+        // Restore undo snapshot
+        if d.object(forKey: Keys.canUndo) != nil {
+            canUndo                  = d.bool(forKey: Keys.canUndo)
+            snapshotDay              = d.integer(forKey: Keys.snapshotDay)
+            snapshotRelapseIntensity = d.double(forKey: Keys.snapshotRelapseIntensity)
+            snapshotDailyLogKey      = d.string(forKey: Keys.snapshotDailyLogKey)
+            snapshotLastActionDate   = d.object(forKey: Keys.snapshotLastActionDate) as? Date
+        } else if let last = lastActionDate, Calendar.current.isDateInToday(last) {
+            canUndo = true
+            snapshotDailyLogKey = dateKey(for: last)
+            let wasRelapse = dailyLog[dateKey(for: last)] == .relapsed
+            snapshotDay = wasRelapse ? min(currentDay + 3, 90) : max(0, currentDay - 1)
+            snapshotRelapseIntensity = relapseIntensity
+            snapshotLastActionDate = nil
+        }
+
         // Reset transient flags on launch
         triggerProgressAnimation = false
         triggerRelapseAnimation  = false
@@ -208,6 +224,12 @@ final class AppState {
         if let encoded = try? JSONEncoder().encode(dailyLog) {
             d.set(encoded, forKey: Keys.dailyLog)
         }
+
+        d.set(canUndo,                  forKey: Keys.canUndo)
+        d.set(snapshotDay,              forKey: Keys.snapshotDay)
+        d.set(snapshotRelapseIntensity, forKey: Keys.snapshotRelapseIntensity)
+        d.set(snapshotDailyLogKey,      forKey: Keys.snapshotDailyLogKey)
+        d.set(snapshotLastActionDate,   forKey: Keys.snapshotLastActionDate)
     }
 
     // MARK: Private helpers
@@ -223,6 +245,11 @@ final class AppState {
         static let lastActionDate   = "elasticity.lastActionDate"
         static let relapseIntensity = "elasticity.relapseIntensity"
         static let hasSeenWalkthrough = "elasticity.hasSeenWalkthrough"
+        static let canUndo                  = "elasticity.canUndo"
+        static let snapshotDay              = "elasticity.snapshotDay"
+        static let snapshotRelapseIntensity = "elasticity.snapshotRelapseIntensity"
+        static let snapshotDailyLogKey      = "elasticity.snapshotDailyLogKey"
+        static let snapshotLastActionDate   = "elasticity.snapshotLastActionDate"
     }
 }
 

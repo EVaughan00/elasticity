@@ -26,8 +26,10 @@ struct MainView: View {
 
                 Spacer()
 
-                stageLabel
-                    .padding(.bottom, 6)
+                if appState.stage != .notStarted {
+                    stageLabel
+                        .padding(.bottom, 6)
+                }
 
                 Spacer()
                 Spacer()
@@ -45,6 +47,11 @@ struct MainView: View {
                 .padding(.horizontal, 28)
                 .padding(.bottom, 48)
             }
+
+            infoButton
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+                .padding(.top, 60)
+                .padding(.trailing, 20)
         }
         .ignoresSafeArea()
         .preferredColorScheme(.dark)
@@ -112,11 +119,16 @@ struct MainView: View {
             .padding(.vertical, 6)
             .background(
                 Capsule()
-                    .fill(Color.white.opacity(0.05))
+                    .fill(.ultraThinMaterial)
                     .overlay(
                         Capsule()
-                            .stroke(Color.warmText.opacity(0.06), lineWidth: 0.5)
+                            .fill(Color(red: 0.12, green: 0.08, blue: 0.05).opacity(0.45))
                     )
+                    .overlay(
+                        Capsule()
+                            .stroke(Color.warmText.opacity(0.12), lineWidth: 0.5)
+                    )
+                    .shadow(color: .black.opacity(0.25), radius: 10, y: 2)
             )
     }
 
@@ -151,13 +163,44 @@ struct MainView: View {
         .padding(.vertical, 12)
         .background(
             RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .fill(Color.white.opacity(0.04))
+                .fill(.ultraThinMaterial)
                 .overlay(
                     RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .stroke(Color.warmText.opacity(0.05), lineWidth: 0.5)
+                        .fill(Color(red: 0.12, green: 0.08, blue: 0.05).opacity(0.45))
                 )
-                .shadow(color: Color.black.opacity(0.3), radius: 20, y: 4)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .stroke(Color.warmText.opacity(0.10), lineWidth: 0.5)
+                )
+                .shadow(color: .black.opacity(0.35), radius: 20, y: 4)
         )
+    }
+
+    // MARK: - Info Button
+
+    private var infoButton: some View {
+        Button {
+            showWalkthrough = true
+        } label: {
+            Image(systemName: "info.circle")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundStyle(Color.warmText.opacity(0.55))
+                .frame(width: 36, height: 36)
+                .background(
+                    Circle()
+                        .fill(.ultraThinMaterial)
+                        .overlay(
+                            Circle()
+                                .fill(Color(red: 0.12, green: 0.08, blue: 0.05).opacity(0.4))
+                        )
+                        .overlay(
+                            Circle()
+                                .stroke(Color.warmText.opacity(0.10), lineWidth: 0.5)
+                        )
+                )
+                .contentShape(Circle())
+        }
+        .buttonStyle(.plain)
     }
 
     // MARK: - Debug Stepper (temporary – remove before release)
